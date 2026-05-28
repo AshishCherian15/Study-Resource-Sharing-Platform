@@ -1,0 +1,48 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/nav') %>
+
+<main class="page">
+  <section class="section-head">
+    <div>
+      <span class="eyebrow">Moderation</span>
+      <h1>Admin dashboard</h1>
+    </div>
+    <a class="button button-primary" href="/admin/resources">Manage resources</a>
+  </section>
+
+  <section class="stat-grid admin-stats">
+    <div class="stat-card">
+      <strong><%= resourceCount %></strong>
+      <span>Total resources</span>
+    </div>
+    <div class="stat-card">
+      <strong><%= fileCount %></strong>
+      <span>File uploads</span>
+    </div>
+    <div class="stat-card">
+      <strong><%= linkCount %></strong>
+      <span>Shared links</span>
+    </div>
+  </section>
+
+  <section class="section-head compact">
+    <div>
+      <span class="eyebrow">Latest activity</span>
+      <h2>Recently added resources</h2>
+    </div>
+  </section>
+
+  <% if (recentResources.length) { %>
+    <section class="resource-grid">
+      <% recentResources.forEach((resource) => { %>
+        <%- include('../partials/resource-card', { resource: { ...resource, canDelete: true } }) %>
+      <% }) %>
+    </section>
+  <% } else { %>
+    <div class="empty-state panel">
+      <h3>No resources to review yet.</h3>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

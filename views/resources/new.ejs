@@ -1,0 +1,64 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/nav') %>
+
+<main class="page narrow">
+  <section class="panel auth-panel">
+    <div class="section-head compact">
+      <div>
+        <span class="eyebrow">Contribution</span>
+        <h1>Upload a study resource</h1>
+      </div>
+    </div>
+
+    <form action="/resources" method="POST" enctype="multipart/form-data" class="form-grid" data-resource-form>
+      <label>
+        <span>Title</span>
+        <input type="text" name="title" placeholder="e.g. Data Structures Midterm Notes" required />
+      </label>
+
+      <label>
+        <span>Subject</span>
+        <input list="subject-list" type="text" name="subject" placeholder="Algorithms" required />
+        <datalist id="subject-list">
+          <% subjects.forEach((subject) => { %>
+            <option value="<%= subject %>"></option>
+          <% }) %>
+        </datalist>
+      </label>
+
+      <label class="full-span">
+        <span>Description</span>
+        <textarea name="description" rows="5" placeholder="What does this resource cover?" required></textarea>
+      </label>
+
+      <div class="type-switch full-span">
+        <label>
+          <input type="radio" name="resourceType" value="file" checked data-resource-type />
+          <span>Upload file</span>
+        </label>
+        <label>
+          <input type="radio" name="resourceType" value="link" data-resource-type />
+          <span>Share link</span>
+        </label>
+      </div>
+
+      <div class="full-span" data-file-section>
+        <label>
+          <span>File</span>
+          <input type="file" name="resourceFile" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.md,.jpg,.jpeg,.png" />
+        </label>
+      </div>
+
+      <div class="full-span hidden" data-link-section>
+        <label>
+          <span>Resource link</span>
+          <input type="url" name="linkUrl" placeholder="https://example.com/resource" />
+        </label>
+      </div>
+
+      <button class="button button-primary full-width" type="submit">Publish resource</button>
+    </form>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,53 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/nav') %>
+
+<main class="page">
+  <section class="section-head">
+    <div>
+      <span class="eyebrow">Library</span>
+      <h1>Browse study resources</h1>
+    </div>
+    <% if (currentUser) { %>
+      <a class="button button-primary" href="/resources/new">Upload resource</a>
+    <% } %>
+  </section>
+
+  <section class="panel filter-panel">
+    <form action="/resources" method="GET" class="filter-grid">
+      <label>
+        <span>Keyword</span>
+        <input type="search" name="q" value="<%= filters.q %>" placeholder="Search notes, titles, or descriptions" />
+      </label>
+
+      <label>
+        <span>Subject</span>
+        <select name="subject">
+          <option value="">All subjects</option>
+          <% subjects.forEach((subject) => { %>
+            <option value="<%= subject %>" <%= filters.subject === subject ? 'selected' : '' %>><%= subject %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <div class="filter-actions">
+        <button class="button button-primary" type="submit">Search</button>
+        <a class="button button-secondary" href="/resources">Reset</a>
+      </div>
+    </form>
+  </section>
+
+  <% if (resources.length) { %>
+    <section class="resource-grid">
+      <% resources.forEach((resource) => { %>
+        <%- include('../partials/resource-card', { resource }) %>
+      <% }) %>
+    </section>
+  <% } else { %>
+    <div class="empty-state panel">
+      <h3>No matching resources found.</h3>
+      <p>Try a different keyword or subject filter.</p>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

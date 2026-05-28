@@ -1,0 +1,46 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/nav') %>
+
+<main class="page narrow">
+  <section class="auth-panel panel">
+    <div class="section-head compact">
+      <div>
+        <span class="eyebrow">Get started</span>
+        <h1>Create your account</h1>
+      </div>
+    </div>
+
+    <form action="/signup" method="POST" class="form-grid">
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" placeholder="Your name" required />
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" placeholder="student@example.com" required />
+      </label>
+
+      <label>
+        <span>Department</span>
+        <input type="text" name="department" placeholder="Computer Science" required />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" placeholder="Minimum 8 characters" required />
+      </label>
+
+      <label>
+        <span>Confirm password</span>
+        <input type="password" name="confirmPassword" placeholder="Repeat password" required />
+      </label>
+
+      <button class="button button-primary full-width" type="submit">Create account</button>
+    </form>
+
+    <p class="form-footer">Already have an account? <a href="/login">Sign in</a></p>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

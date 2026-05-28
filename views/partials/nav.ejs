@@ -1,0 +1,23 @@
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">SR</span>
+    <span class="brand-text">Study Resource Sharing</span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="/resources">Browse</a>
+    <% if (currentUser) { %>
+      <a href="/resources/new">Upload</a>
+      <% if (currentUser.role === 'admin') { %>
+        <a href="/admin">Admin</a>
+      <% } %>
+      <span class="nav-chip"><%= currentUser.name %></span>
+      <form action="/logout" method="POST" class="inline-form">
+        <button class="link-button" type="submit">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a class="nav-cta" href="/signup">Create account</a>
+    <% } %>
+  </nav>
+</header>
